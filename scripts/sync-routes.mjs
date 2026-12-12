@@ -28,9 +28,9 @@ const config = {
     ...salons.map(slug => ({
       source: '/',
       has: [{ type: 'host', value: `^${esc(slug)}[.-].*$` }],
-      destination: `/${slug}/index.html`,
+      destination: `/${slug}`,
     })),
-    { source: '/', destination: '/home/index.html' },
+    { source: '/', destination: '/home' },
   ],
   headers: [
     { source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },

@@ -30,6 +30,6 @@ Slugs: lowercase letters, numbers and hyphens only (they become subdomains).
 
 ## How the routing works
 
-`vercel.json` has one rewrite per salon: if the request host starts with `<slug>.` or `<slug>-`, `/` serves `/<slug>/index.html`. Anything else gets the neutral landing page in `home/`, which deliberately does not list the other demos. All pages send `X-Robots-Tag: noindex` so demos stay out of Google.
+`vercel.json` has one rewrite per salon: if the request host starts with `<slug>.` or `<slug>-`, `/` serves the `<slug>/` folder. Anything else gets the neutral landing page in `home/`, which deliberately does not list the other demos. All pages send `X-Robots-Tag: noindex` so demos stay out of Google.
 
 Client names and figures in every demo are sample data.

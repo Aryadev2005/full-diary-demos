@@ -10,7 +10,7 @@
           "value": "^hair-and-home[.-].*$"
         }
       ],
-      "destination": "/hair-and-home/index.html"
+      "destination": "/hair-and-home"
     },
     {
       "source": "/",
@@ -20,11 +20,11 @@
           "value": "^yemmie[.-].*$"
         }
       ],
-      "destination": "/yemmie/index.html"
+      "destination": "/yemmie"
     },
     {
       "source": "/",
-      "destination": "/home/index.html"
+      "destination": "/home"
     }
   ],
   "headers": [
