@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Full Diary · Yemmie Beauty Touch, Peckham</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --board:#161115;--board-2:#211A20;--board-line:#3A2E37;--chalk:#FCF5F8;--chalk-dim:#CFBFC8;
+  --ink:#26191F;--line:#EED5E0;--mist:#FBE6EF;--muted:#715D68;
+  --paper:#FFF8FB;--paper-2:#FFFFFF;
+  --pink:#E0408F;--pink-deep:#B0186A;--pink-soft:#FAD2E5;--gold:#E7B65C;--gold-soft:#FBF0D9;--gold-ink:#8A6418;
+  --warn:#C2412D;--warn-soft:#FCE3DC;
+  --booked:#F6EEF2;--booked-line:#E4D3DC;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;--hand:"Dancing Script","Brush Script MT",cursive;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{background:var(--board);color:var(--chalk)}
+header .wrap{display:flex;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mono{width:42px;height:42px;border-radius:50%;border:1px solid var(--pink);display:grid;place-items:center;font:600 15px var(--serif);color:var(--pink);letter-spacing:.04em}
+.brand b{font:600 22px var(--serif);display:block;letter-spacing:.02em}
+.brand small{color:var(--chalk-dim);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sync{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--chalk-dim);border:1px solid var(--board-line);padding:6px 12px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:#7FD69B;box-shadow:0 0 0 3px rgba(127,214,155,.25);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(127,214,155,.05)}}
+nav{background:var(--board-2);border-top:1px solid var(--board-line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;flex-wrap:nowrap;padding-top:0;padding-bottom:0;scrollbar-width:none}
+nav button{background:none;border:0;color:var(--chalk-dim);padding:12px 16px;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--chalk);border-color:var(--pink)}
+nav button:hover{color:var(--chalk)}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.kpi{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .l{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font:600 34px/1.15 var(--serif);margin-top:4px}
+.kpi .s{font-size:13px;color:var(--muted)}
+.kpi.hi .v{color:var(--pink-deep)}
+.kpi.warn .v{color:var(--warn)}
+.kpi.good .v{color:#2E7D4F}
+.flash{animation:flash 1.2s}
+@keyframes flash{0%{background:var(--pink-soft)}100%{background:var(--paper-2)}}
+
+.tab{display:none;padding-bottom:40px}.tab.on{display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{font-size:28px}
+.card .sub{color:var(--muted);font-size:14px;margin:4px 0 16px}
+.hand{font-family:var(--hand);font-size:26px;color:var(--pink);line-height:1}
+.btn{border:1px solid var(--pink-deep);background:var(--pink-deep);color:#fff;padding:10px 16px;border-radius:999px;font-weight:500;transition:.15s}
+.btn:hover{background:var(--board);border-color:var(--board)}
+.btn.ghost{background:transparent;color:var(--pink-deep)}
+.btn.ghost:hover{background:var(--mist);color:var(--pink-deep);border-color:var(--pink-deep)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--mist);color:var(--pink-deep);font-weight:500}
+.pill.r{background:var(--warn-soft);color:var(--warn)}
+.pill.g{background:var(--gold-soft);color:var(--gold-ink)}
+.pill.d{background:var(--board);color:var(--chalk)}
+
+/* diary */
+.diary{overflow-x:auto;margin-top:6px}
+.dg{display:grid;grid-template-columns:88px repeat(18,minmax(38px,1fr));min-width:780px;row-gap:8px}
+.th{font-size:11px;color:var(--muted);padding-bottom:4px;border-bottom:1px solid var(--line)}
+.who{display:flex;flex-direction:column;justify-content:center;font:600 18px var(--serif)}
+.who small{font:400 11px var(--sans);color:var(--muted)}
+.ap{margin:0 2px;border-radius:10px;padding:7px 8px;font-size:12px;line-height:1.3;min-height:58px;background:var(--booked);border:1px solid var(--booked-line);position:relative;overflow:hidden;transition:.3s}
+.ap b{display:block;font-weight:600;font-size:12.5px}
+.ap .p{color:var(--muted)}
+.ap.open{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(224,64,143,.08) 6px 12px);border:1px dashed var(--pink);color:var(--pink-deep);display:grid;place-items:center;font-size:11px}
+.ap.cancel{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.ap.filled{background:var(--pink-soft);border-color:var(--pink-deep)}
+.ap.filled::after{content:"Refilled";position:absolute;top:6px;right:6px;font-size:10px;background:var(--pink-deep);color:#fff;padding:1px 6px;border-radius:999px}
+.ap .risk{position:absolute;right:6px;bottom:6px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+
+/* phone */
+.phone{background:var(--board);border-radius:34px;padding:12px;box-shadow:0 20px 40px -20px rgba(22,17,21,.55);position:sticky;top:16px}
+.screen{background:#EFE7EB;border-radius:24px;overflow:hidden;height:560px;display:flex;flex-direction:column}
+.ph{background:#1F1A1E;color:var(--chalk);padding:14px 16px;display:flex;gap:10px;align-items:center;border-bottom:2px solid var(--pink)}
+.ph .av{width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:600 14px var(--serif)}
+.ph b{font-weight:500;display:block;font-size:14px}.ph small{font-size:11px;opacity:.8}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:86%;padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.4;background:#fff;align-self:flex-start;box-shadow:0 1px 0 rgba(0,0,0,.06);animation:pop .25s}
+.m.me{align-self:flex-end;background:#F9D9E8}
+.m.sys{align-self:center;background:transparent;box-shadow:none;color:var(--muted);font-size:11px;text-align:center}
+.m .to{display:block;font-size:10.5px;color:var(--pink-deep);font-weight:600;margin-bottom:2px}
+.m .lnk{display:inline-block;margin-top:4px;color:var(--pink-deep);font-weight:600;text-decoration:underline}
+@keyframes pop{from{transform:translateY(6px);opacity:0}}
+.phone-cap{color:var(--chalk-dim);font-size:12px;text-align:center;padding:10px 6px 4px}
+
+/* engine */
+.engine{margin-top:20px}
+.cand{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.cand .n{font:600 22px var(--serif);color:var(--pink)}
+.cand .why{font-size:12.5px;color:var(--muted)}
+.cand.skip{opacity:.45}
+.bar{height:6px;background:var(--mist);border-radius:6px;overflow:hidden;width:90px}
+.bar i{display:block;height:100%;background:var(--pink)}
+.score{font:600 24px var(--serif);text-align:right}
+.st{font-size:12px;text-align:right}
+.timer{height:3px;background:var(--gold);transition:width linear}
+.log{font-size:13px;color:var(--muted);margin:12px 0 0;padding-left:18px}
+.log li{margin:3px 0}
+
+/* forecast */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.day{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;cursor:pointer;transition:.15s;text-align:left}
+.day:hover{border-color:var(--pink)}
+.day.sel{outline:2px solid var(--pink-deep)}
+.day.shut{cursor:default;background:repeating-linear-gradient(135deg,#fff 0 8px,#FAF3F6 8px 16px);color:var(--muted)}
+.day.shut:hover{border-color:var(--line)}
+.day .dn{font-size:12px;color:var(--muted)}
+.day .oc{font:600 26px var(--serif)}
+.day .fill{height:44px;background:var(--mist);border-radius:6px;position:relative;overflow:hidden;margin:6px 0}
+.day .fill i{position:absolute;left:0;bottom:0;right:0;background:var(--pink);transition:height .4s}
+.day .fill .thr{position:absolute;left:0;right:0;border-top:1px dashed var(--board)}
+.buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.bk{border-radius:14px;padding:14px;border:1px solid var(--line);background:#fff;transition:.3s}
+.bk h3{font-size:22px}
+.bk .pr{font:600 28px var(--serif);margin:4px 0}
+.bk ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+.bk.closed{opacity:.42;filter:grayscale(.6)}
+.bk .state{float:right}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td .nm{font:600 18px var(--serif)}
+.tablewrap{overflow-x:auto}
+
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.field{margin-bottom:18px}
+.field label{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.field label b{font:600 20px var(--serif);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--pink-deep)}
+.big{background:var(--board);color:var(--chalk);border-radius:16px;padding:24px}
+.big .v{font:600 56px/1 var(--serif);color:var(--pink);margin:6px 0 10px}
+.big .ln{display:flex;justify-content:space-between;border-top:1px solid var(--board-line);padding:8px 0;font-size:14px;color:var(--chalk-dim)}
+.big .ln b{color:var(--chalk);font-weight:500}
+.big .ln.lost b{color:var(--gold)}
+
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:24px 20px 40px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--board);color:var(--chalk);padding:12px 20px;border-radius:999px;font-size:14px;transition:.3s;z-index:50;max-width:92vw;text-align:center;opacity:0}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+
+@media(max-width:600px){.sync{margin-left:0;font-size:12px}.card{padding:16px}.card h2{font-size:24px}.kpi .v{font-size:28px}}
+@media(max-width:960px){.grid2,.calc{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.days{grid-template-columns:repeat(4,1fr)}.buckets{grid-template-columns:1fr}.phone{position:static}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="mono">YBT</div><div><b>Full Diary</b><small>for Yemmie Beauty Touch · Peckham</small></div></div>
+    <div class="sync"><span class="dot"></span> Working alongside your Setmore bookings &amp; WhatsApp</div>
+  </div>
+  <nav><div class="wrap">
+    <button class="on" data-tab="today">Today &amp; refill</button>
+    <button data-tab="forecast">Christmas forecast &amp; pricing</button>
+    <button data-tab="regulars">Regulars due</button>
+    <button data-tab="risk">No-show guard</button>
+    <button data-tab="calc">What it's worth</button>
+  </div></nav>
+</header>
+
+<main class="wrap">
+  <section class="kpis">
+    <div class="kpi"><div class="l">Chairs filled today</div><div class="v" id="kUtil">–</div><div class="s">Yemmie, Chair 2 and Make-up</div></div>
+    <div class="kpi hi" id="kRecBox"><div class="l">Recovered this month</div><div class="v" id="kRec">£1,620</div><div class="s" id="kRecS">8 slots refilled automatically</div></div>
+    <div class="kpi warn" id="kWaBox"><div class="l">WhatsApp messages waiting</div><div class="v" id="kWa">14</div><div class="s" id="kWaS">Since the salon closed last night</div></div>
+    <div class="kpi"><div class="l">Risky bookings tomorrow</div><div class="v" id="kRisk">–</div><div class="s">Deposit or double-confirm</div></div>
+  </section>
+
+  <!-- TODAY -->
+  <section class="tab on" id="today">
+    <div class="grid2">
+      <div>
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <div><h2>Today's diary</h2><div class="sub">A sample Tuesday, doors open 10:30. Pulled from Setmore every few minutes.</div></div>
+            <div class="row">
+              <button class="btn" id="btnCancel">▶ Simulate a late cancellation</button>
+              <button class="btn ghost" id="btnWa">▶ Clear the WhatsApp backlog</button>
+            </div>
+          </div>
+          <div class="diary"><div class="dg" id="diary"></div></div>
+          <div class="legend">
+            <span><i style="background:var(--booked);border:1px solid var(--booked-line)"></i>Booked</span>
+            <span><i style="border:1px dashed var(--pink)"></i>Open chair time</span>
+            <span><i style="background:var(--warn-soft);border:1px solid var(--warn)"></i>Just cancelled</span>
+            <span><i style="background:var(--pink-soft);border:1px solid var(--pink-deep)"></i>Refilled by Full Diary</span>
+            <span><span class="pill r">risk</span> no-show risk flagged</span>
+          </div>
+        </div>
+
+        <div class="card engine" id="engine" style="display:none">
+          <div class="hand">The refill engine</div>
+          <h2 id="engTitle">Finding someone for the chair</h2>
+          <div class="sub" id="engSub"></div>
+          <div id="cands"></div>
+          <ol class="log" id="log"></ol>
+        </div>
+      </div>
+
+      <div>
+        <div class="phone">
+          <div class="screen">
+            <div class="ph"><div class="av">Y</div><div><b>Yemmie Beauty Touch</b><small>WhatsApp Business · automated</small></div></div>
+            <div class="msgs" id="msgs"><div class="m sys">Messages Full Diary sends and answers on the salon's behalf appear here.</div></div>
+          </div>
+          <div class="phone-cap">What clients see. Every message comes from the salon's own WhatsApp number.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORECAST -->
+  <section class="tab" id="forecast">
+    <div class="card">
+      <div class="hand">Airline-style seat filling</div>
+      <h2>The run-up to Christmas, forecast</h2>
+      <div class="sub">Predicted from booking pace, last December and the enquiries coming in on WhatsApp. Everyone wants fresh braids for Christmas, so the 21st to 24th fill themselves. The money left on the table is the quiet days around them. Tap a day to see which price bands are open. The dashed line is where Saver prices close.</div>
+      <div class="days" id="days"></div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <div class="row" style="justify-content:space-between">
+        <div><h2 id="dTitle">–</h2><div class="sub" id="dSub">–</div></div>
+        <div class="row"><button class="btn" id="btnBook">+ Simulate 3 bookings coming in</button><button class="btn ghost sm" id="btnReset">Reset</button></div>
+      </div>
+      <div class="buckets">
+        <div class="bk" id="bkSaver"><span class="state pill"></span><h3>Quiet-day Saver</h3><div class="pr">15% off</div><div class="sm" id="saverLeft"></div>
+          <ul><li>Only opens on days forecast under 55% full</li><li>Deposit paid upfront, non-refundable</li><li>Any free chair, so your diary picks who</li></ul></div>
+        <div class="bk" id="bkStd"><span class="state pill"></span><h3>Standard</h3><div class="pr">Your Setmore price</div><div class="sm">Always available</div>
+          <ul><li>Your normal price list</li><li>Usual small deposit online</li><li>Balance paid when the style is finished</li></ul></div>
+        <div class="bk" id="bkPeak"><span class="state pill"></span><h3>Protected peak</h3><div class="pr">No discounts</div><div class="sm">Opens above 85% forecast</div>
+          <ul><li>All offers switched off automatically</li><li>Bigger deposit for new clients</li><li>Waitlist opens for cancellations</li></ul></div>
+      </div>
+      <p class="sub" style="margin-top:16px">How airlines do it: cheap fares are a limited bucket that closes as the plane fills, and conditions stop full-price passengers from trading down. Full Diary does the same, so a quiet Tuesday gets filled without giving away the Saturday before Christmas.</p>
+    </div>
+  </section>
+
+  <!-- REGULARS -->
+  <section class="tab" id="regulars">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div><div class="hand">Before they drift</div><h2>Regulars due a fresh set</h2>
+        <div class="sub">Braids, cornrows and locs all have a natural lifespan. Full Diary learns each client's own rhythm and messages them when their style is due for takedown, suggesting quiet-day slots first. <b id="dueCount">–</b> due right now.</div></div>
+        <button class="btn" id="btnNudgeAll">Send all due nudges</button>
+      </div>
+      <div class="tablewrap"><table><thead><tr><th>Client</th><th>Usual rhythm</th><th>Last visit</th><th>Status</th><th>Worth a year</th><th></th></tr></thead><tbody id="regRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- RISK -->
+  <section class="tab" id="risk">
+    <div class="card">
+      <div class="hand">No-show guard</div>
+      <h2>Tomorrow's bookings, by risk</h2>
+      <div class="sub">A no-show on a 5-hour braiding chair is half a day gone. Every booking gets a score, and only the risky ones get chased, so loyal regulars are never pestered.</div>
+      <div class="tablewrap"><table><thead><tr><th>Client</th><th>Booking</th><th>Risk</th><th>Why</th><th>Suggested action</th></tr></thead><tbody id="riskRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- CALC -->
+  <section class="tab" id="calc">
+    <div class="card">
+      <div class="hand">The empty chair calculator</div>
+      <h2>What Full Diary could recover for Yemmie Beauty Touch</h2>
+      <div class="sub">Move the sliders to match a normal week.</div>
+      <div class="calc">
+        <div>
+          <div class="field"><label>No-shows and late cancellations a week <b id="o1"></b></label><input type="range" id="i1" min="0" max="10" value="2"></div>
+          <div class="field"><label>Average appointment value <b id="o2"></b></label><input type="range" id="i2" min="30" max="300" step="5" value="140"></div>
+          <div class="field"><label>Empty chair-hours a week (quiet days) <b id="o3"></b></label><input type="range" id="i3" min="0" max="60" value="20"></div>
+          <div class="field"><label>WhatsApp enquiries a week that never get a reply in time <b id="o5"></b></label><input type="range" id="i5" min="0" max="60" value="10"></div>
+          <div class="field"><label>Regulars who quietly stop coming each month <b id="o4"></b></label><input type="range" id="i4" min="0" max="10" value="2"></div>
+          <p class="sub">Assumes an average appointment of about 4 hours, and that Full Diary refills 60% of cancelled chairs, fills 30% of quiet hours at a 15% Saver price, turns 15% of missed WhatsApp enquiries into bookings, and wins back 40% of drifting regulars (who come about 6 times a year). These are planning estimates, not guarantees.</p>
+        </div>
+        <div class="big">
+          <div class="l" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-dim)">Estimated extra revenue a year</div>
+          <div class="v" id="cTotal">£0</div>
+          <div class="ln"><span>Refilled cancellations</span><b id="c1"></b></div>
+          <div class="ln"><span>Quiet hours filled</span><b id="c2"></b></div>
+          <div class="ln"><span>WhatsApp enquiries booked</span><b id="c5"></b></div>
+          <div class="ln"><span>Regulars won back</span><b id="c3"></b></div>
+          <div class="ln lost"><span>Lost to no-shows now, without Full Diary</span><b id="c4"></b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Full Diary demo for Yemmie Beauty Touch, Hanover Park House, Peckham SE15. Client names, prices and figures are sample data.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
+const OPEN=10*60+30; // doors open 10:30
+const slotTime=i=>{const m=OPEN+i*30;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+const flash=sel=>{const e=$(sel);e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')};
+
+/* tabs */
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})});
+
+/* ---------- DIARY ---------- */
+const staff=[
+ {name:'Yemmie',role:'Lead braider',appts:[
+  {s:0,l:12,c:'Adaeze O',sv:'Knotless braids · medium, waist length',p:180},
+  {s:12,l:4,c:'Tasha B',sv:'Stitch cornrows · 8 rows',p:60}]},
+ {name:'Chair 2',role:'Braids & twists',appts:[
+  {s:0,l:3,c:'Walk-in',sv:'Takedown & wash',p:30},
+  {s:3,l:10,c:'Simone K',sv:'Boho knotless · mid-back',p:210,id:'cx'},
+  {s:13,l:5,c:'Jade M',sv:'Passion twists · bob',p:95,risk:true}]},
+ {name:'Make-up',role:'Glam & occasion',appts:[
+  {s:1,l:2,c:'Bisi E',sv:'Birthday glam',p:65},
+  {s:6,l:2,c:'Ruth N',sv:'Soft glam + lashes',p:75},
+  {s:12,l:3,c:'Amara J',sv:'Bridal trial',p:90}]}
+];
+const SLOTS=18; // 10:30 to 19:30
+function renderDiary(){
+  const d=$('#diary');let h='<div class="th"></div>';
+  for(let i=0;i<SLOTS;i++)h+=`<div class="th">${i%2===0?slotTime(i):''}</div>`;
+  staff.forEach((st,r)=>{
+    h+=`<div class="who" style="grid-row:${r+2}">${st.name}<small>${st.role}</small></div>`;
+    const taken=new Array(SLOTS).fill(false);
+    st.appts.forEach(a=>{for(let k=0;k<a.l;k++)taken[a.s+k]=true;
+      const cls=a.state==='cancel'?'cancel':a.state==='filled'?'filled':'';
+      h+=`<div class="ap ${cls}" style="grid-row:${r+2};grid-column:${a.s+2}/span ${a.l}" ${a.id?`id="ap-${a.id}"`:''}>
+        <b>${a.c}</b>${a.sv}<div class="p">${slotTime(a.s)} · ${a.l/2} hr${a.l>2?'s':''} · £${a.p}</div>${a.risk?'<span class="pill r risk">risk</span>':''}</div>`});
+    let i=0;while(i<SLOTS){if(taken[i]){i++;continue}let j=i;while(j<SLOTS&&!taken[j])j++;
+      h+=`<div class="ap open" style="grid-row:${r+2};grid-column:${i+2}/span ${j-i}">Open · ${(j-i)*30} min</div>`;i=j}
+  });
+  d.innerHTML=h;updUtil();
+}
+function updUtil(){
+  let used=0;staff.forEach(s=>s.appts.forEach(a=>{if(a.state!=='cancel')used+=a.l}));
+  $('#kUtil').textContent=Math.round(used/(SLOTS*staff.length)*100)+'%';
+}
+
+/* phone */
+function msg(text,{me=false,sys=false,to=''}={}){
+  const m=document.createElement('div');m.className='m'+(me?' me':'')+(sys?' sys':'');
+  m.innerHTML=(to?`<span class="to">${to}</span>`:'')+text;$('#msgs').appendChild(m);$('#msgs').scrollTop=1e5;
+}
+const log=t=>{const li=document.createElement('li');li.textContent=t;$('#log').appendChild(li)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let recovered=1620,refills=8,busy=false;
+const bumpRecovered=(amt,n)=>{recovered+=amt;refills+=n;$('#kRec').textContent=gbp(recovered);$('#kRecS').textContent=refills+' slots refilled automatically';flash('#kRecBox')};
+
+/* ---------- REFILL ENGINE ---------- */
+const cands=[
+ {n:'Precious A',why:'On the waitlist for boho braids "any weekday before Christmas" · deposit card saved',sc:93},
+ {n:'Zainab I',why:'Asked about boho knotless on WhatsApp on Sunday and never got a reply · lives in SE15 · free all day',sc:88,reply:'Omg yes!! I\'ve got my hair already 😍'},
+ {n:'Kerry-Ann L',why:'Knotless due: 7 weeks since her last set · happy with any braider',sc:74},
+ {n:'Mo S',why:'Skipped: only ever books Saturdays',sc:0,skip:true},
+ {n:'Tia R',why:'Skipped: wants small knotless to the knee, needs 8 hrs and this chair has 5',sc:0,skip:true}
+];
+$('#btnCancel').onclick=async()=>{
+  if(busy)return;busy=true;$('#btnCancel').disabled=true;$('#btnWa').disabled=true;
+  const a=staff[1].appts.find(x=>x.id==='cx');
+  a.state='cancel';renderDiary();
+  msg('Setmore: Simone K cancelled 12:00 boho knotless with Chair 2 (5 hrs). 4 hrs 20 min notice.',{sys:true});
+  const eng=$('#engine');eng.style.display='block';$('#log').innerHTML='';
+  $('#engTitle').textContent='Refilling Chair 2 · 12:00 to 17:00';
+  $('#engSub').textContent='A 5-hour braiding chair is worth £210. Full Diary ranks every client who could realistically take it today, then offers it to one person at a time so nobody gets a "sorry, it\'s gone" message.';
+  $('#cands').innerHTML=cands.map((c,i)=>`<div class="cand ${c.skip?'skip':''}" id="cd${i}">
+    <div class="n">${c.skip?'–':i+1}</div>
+    <div><b>${c.n}</b><div class="why">${c.why}</div><div class="timer" id="tm${i}" style="width:0"></div></div>
+    <div><div class="score">${c.skip?'':c.sc}</div><div class="st" id="st${i}">${c.skip?'':'<div class="bar"><i style="width:'+c.sc+'%"></i></div>'}</div></div></div>`).join('');
+  eng.scrollIntoView({behavior:'smooth',block:'start'});
+  log('Cancellation picked up from Setmore within 2 minutes.');
+  await wait(900);log('Scored 31 waitlist, WhatsApp and lapsed clients against style, length and hours needed. Skipped 2 who don\'t fit.');
+  await wait(800);
+  // offer 1
+  $('#st0').innerHTML='<span class="pill g">Offer sent</span>';
+  msg('Hi Precious 💕 a chair just opened <b>today at 12:00</b> for boho knotless, mid-back. Want it? Reply YES and it\'s yours. Held for you for 15 minutes.',{me:true,to:'To Precious A'});
+  log('Offered to Precious first. Holding for 15 minutes (sped up to 5 seconds in this demo).');
+  await countdown(0,5000);
+  $('#st0').innerHTML='<span class="pill">No reply</span>';log('No reply from Precious. Released and moved on.');
+  msg('Offer to Precious expired',{sys:true});
+  // offer 2
+  await wait(500);$('#st1').innerHTML='<span class="pill g">Offer sent</span>';
+  msg('Hi Zainab, sorry we missed your message on Sunday! You asked about boho knotless. We have <b>12:00 today</b> free for it. Reply YES to grab it.',{me:true,to:'To Zainab I'});
+  log('Offered to Zainab.');
+  await countdown(1,2200);
+  msg(cands[1].reply,{to:'Zainab I'});
+  await wait(700);
+  msg('Amazing! Pay the £30 deposit to lock it in and you\'re booked ✨<br><span class="lnk">Pay £30 deposit</span>',{me:true,to:'To Zainab I'});
+  await wait(1200);
+  msg('Deposit received. See you at 12:00 at Hanover Park House, SE15. Please arrive 10 minutes early and bring your hair. Balance is paid when your braids are done.',{me:true,to:'To Zainab I'});
+  $('#st1').innerHTML='<span class="pill d">Booked</span>';
+  a.state='filled';a.c='Zainab I';renderDiary();
+  log('Deposit taken and booked into Setmore for Zainab. Chair refilled in 5 minutes, no phone calls.');
+  bumpRecovered(210,1);
+  $('#engTitle').textContent='Refilled: £210 saved';
+  toast('Chair refilled. £210 recovered for Yemmie Beauty Touch.');
+  busy=false;$('#btnWa').disabled=waDone;
+};
+function countdown(i,ms){return new Promise(r=>{const t=$('#tm'+i);t.style.transition='none';t.style.width='100%';void t.offsetWidth;t.style.transition=`width ${ms}ms linear`;t.style.width='0';setTimeout(r,ms)})}
+
+/* ---------- WHATSAPP BACKLOG ---------- */
+let waLeft=14,waDone=false;
+const setWa=n=>{waLeft=n;$('#kWa').textContent=n;if(n===0){$('#kWaBox').classList.replace('warn','good');$('#kWaS').textContent='All answered, average reply 40 seconds'}};
+const waThreads=[
+ {from:'Tolani',q:'Hi how much for small knotless mid back? Any space Thursday?',
+  a:'Hi Tolani! Small knotless, mid-back is from <b>£200</b> and takes about 7 hours. Thursday has <b>10:30</b> free with Chair 2. Want it? A small deposit holds it, balance after your hair is done.'},
+ {from:'Tolani',q:'Yes pls',a:'Done 🎉 Here\'s your deposit link. Bring 4 packs of braiding hair and send us a pic of the style you want.<br><span class="lnk">Pay £30 deposit</span>'},
+ {from:'Grace',q:'Are you open Sunday?',
+  a:'We\'re closed on Sundays, Grace, but we open at 10:30 Monday to Saturday. Monday 14th has space from 10:30, and it\'s a quiet day so it\'s 15% off. Shall I book you in?'},
+ {from:'Esther',q:'Hi do you do makeup for a wedding on 19th Dec? 6 of us',
+  a:'Congratulations Esther! Saturday 19th is busy, so I\'ve passed this straight to Yemmie to plan a team for 6. She\'ll message you herself within the hour 💄'}
+];
+$('#btnWa').onclick=async()=>{
+  if(busy||waDone)return;busy=true;$('#btnWa').disabled=true;$('#btnCancel').disabled=true;
+  msg('14 unanswered WhatsApp messages since 19:30 last night. Full Diary is replying.',{sys:true});
+  $('#msgs').scrollIntoView({behavior:'smooth',block:'nearest'});
+  for(const t of waThreads){
+    await wait(700);msg(t.q,{to:t.from});
+    await wait(900);msg(t.a,{me:true,to:'To '+t.from});
+    setWa(Math.max(0,waLeft-(t.from==='Tolani'&&t.q==='Yes pls'?0:1)));
+  }
+  await wait(900);
+  for(let n=waLeft;n>=0;n--){setWa(n);await wait(120)}
+  msg('All 14 answered: 7 price and availability questions, 4 booked with a deposit, 2 sent the walk-in times, 1 handed to Yemmie.',{sys:true});
+  bumpRecovered(540,0);$('#kRecS').textContent=refills+' refills · 4 WhatsApp bookings';
+  toast('14 WhatsApp messages answered in under a minute. 4 new bookings, £540.');
+  waDone=true;busy=false;$('#btnCancel').disabled=staff[1].appts.find(x=>x.id==='cx').state==='filled';
+};
+
+/* ---------- FORECAST ---------- */
+// [day, date, forecast % or null when closed, note]
+const base=[['Mon',14,47],['Tue',15,38],['Wed',16,52],['Thu',17,69],['Fri',18,88],['Sat',19,97],['Sun',20,null,'Closed Sundays'],
+            ['Mon',21,84],['Tue',22,93],['Wed',23,98],['Thu',24,91],['Fri',25,null,'Christmas Day'],['Sat',26,33],['Sun',27,null,'Closed Sundays']];
+const fresh=()=>base.map(d=>({dn:d[0],dt:d[1],oc:d[2],note:d[3]||''}));
+let fc=fresh(),sel=1;
+const CHAIR_HOURS=27; // 3 chairs x 9 hours
+function renderDays(){
+  $('#days').innerHTML=fc.map((d,i)=>d.oc===null
+   ?`<div class="day shut"><div class="dn">${d.dn} ${d.dt} Dec</div><div class="fill"></div><div class="oc">Closed</div><span class="pill">${d.note}</span></div>`
+   :`<button class="day ${i===sel?'sel':''}" data-i="${i}">
+    <div class="dn">${d.dn} ${d.dt} Dec</div><div class="fill"><i style="height:${d.oc}%"></i><div class="thr" style="bottom:55%"></div></div>
+    <div class="oc">${d.oc}%</div>${d.oc<55?'<span class="pill g">Saver open</span>':d.oc>85?'<span class="pill d">Protected</span>':'<span class="pill">Standard</span>'}</button>`).join('');
+  $$('button.day').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;renderDays();renderBuckets()});
+}
+function renderBuckets(){
+  const d=fc[sel];
+  $('#dTitle').textContent=`${d.dn} ${d.dt} December · forecast ${d.oc}% full`;
+  const empty=Math.round((100-d.oc)/100*CHAIR_HOURS);
+  $('#dSub').textContent=empty>0?`About ${empty} chair-hours look like going empty across the three chairs. That's roughly ${Math.max(1,Math.round(empty/4))} braiding appointment${Math.round(empty/4)===1?'':'s'}.`:'Fully booked. Cancellations go to the waitlist.';
+  const saverOpen=d.oc<55, peak=d.oc>85;
+  const left=Math.max(0,Math.round((55-d.oc)/100*CHAIR_HOURS));
+  set('#bkSaver',saverOpen);set('#bkStd',true);set('#bkPeak',peak);
+  $('#saverLeft').textContent=saverOpen?`${left} chair-hour${left===1?'':'s'} left at Saver price before it closes`:'Closed: this day is filling at full price';
+}
+function set(s,open){const e=$(s);e.classList.toggle('closed',!open);const p=e.querySelector('.state');p.textContent=open?'Open':'Closed';p.className='state pill '+(open?'g':'')}
+$('#btnBook').onclick=()=>{
+  const d=fc[sel],was=d.oc<55,wasPeak=d.oc>85;d.oc=Math.min(100,d.oc+6);renderDays();renderBuckets();
+  if(was&&d.oc>=55)toast('Saver closed automatically. The rest of the day sells at full price.');
+  else if(!wasPeak&&d.oc>85)toast('Protected peak: all discounts are off for this day.');
+  else if(d.oc>=100)toast('Fully booked. New requests go on the waitlist.');
+  else toast('3 bookings in. Forecast updated.');
+};
+$('#btnReset').onclick=()=>{fc=fresh();renderDays();renderBuckets()};
+
+/* ---------- REGULARS ---------- */
+const regs=[
+ {n:'Adunni F',sv:'Knotless braids',st:'Yemmie',w:7,ago:57,sp:170},
+ {n:'Shanice W',sv:'Stitch cornrows',st:'Yemmie',w:3,ago:26,sp:55},
+ {n:'Patience O',sv:'Boho braids',st:'Chair 2',w:8,ago:81,sp:210},
+ {n:'Leah D',sv:'Locs retwist',st:'Chair 2',w:5,ago:30,sp:65},
+ {n:'Ife B',sv:'Passion twists',st:'Chair 2',w:6,ago:47,sp:95},
+ {n:'Imani C',sv:'Knotless braids',st:'Yemmie',w:8,ago:40,sp:180},
+ {n:'Yetunde A',sv:'Fulani braids',st:'Yemmie',w:6,ago:73,sp:140},
+ {n:'Chantelle M',sv:'Cornrows',st:'Chair 2',w:2,ago:12,sp:40}
+];
+function regStatus(r){const over=r.ago-r.w*7;return over>21?['Drifting','r',over]:over>0?['Due now','g',over]:['On track','',over]}
+function renderRegs(){
+  const rows=regs.map(r=>({r,s:regStatus(r)})).sort((a,b)=>b.s[2]-a.s[2]);
+  $('#regRows').innerHTML=rows.map(({r,s})=>`<tr><td><span class="nm">${r.n}</span><br><small style="color:var(--muted)">${r.sv} · ${r.st}</small></td>
+   <td>Every ${r.w} weeks</td><td>${r.ago} days ago</td>
+   <td><span class="pill ${s[1]}">${s[0]}${s[2]>0?' · '+s[2]+'d late':''}</span></td>
+   <td>${gbp(r.sp*52/r.w)}</td>
+   <td>${s[2]>0?(r.sent?'<span class="pill d">Nudge sent</span>':`<button class="btn sm" data-n="${r.n}">Send nudge</button>`):''}</td></tr>`).join('');
+  $$('#regRows button').forEach(b=>b.onclick=()=>nudge(regs.find(x=>x.n===b.dataset.n)));
+  $('#dueCount').textContent=regs.filter(r=>regStatus(r)[2]>0&&!r.sent).length;
+}
+function nudge(r,quiet){
+  r.sent=true;renderRegs();
+  if(!quiet){
+    const who=r.st==='Yemmie'?'Yemmie has':'We have';
+    msg(`Hi ${r.n.split(' ')[0]} 💕 your ${r.sv.toLowerCase()} are about ${Math.round(r.ago/7)} weeks in, so it's time for a fresh set before Christmas. ${who} <b>Tue 15th 10:30</b> or <b>Wed 16th 10:30</b> free. They're quiet days, so it's 15% off. Reply 1 or 2 to book.`,{me:true,to:'To '+r.n});
+    toast(`Nudge sent to ${r.n}. It also shows in the phone on the Today tab.`);
+  }
+}
+$('#btnNudgeAll').onclick=()=>{const due=regs.filter(r=>regStatus(r)[2]>0&&!r.sent);due.forEach(r=>nudge(r,true));
+  if(due.length){msg(`${due.length} personalised nudges sent, each suggesting quiet-day slots first.`,{sys:true});toast(`${due.length} nudges sent`)}};
+
+/* ---------- RISK ---------- */
+const risk=[
+ {n:'Nia T',b:'Knotless braids, large · Chair 2 · 10:30 (5 hrs)',p:150,sc:76,why:['New client','Booked by Instagram DM','No deposit taken'],act:'Request £30 deposit'},
+ {n:'Sade K',b:'Boho knotless · Yemmie · 12:00 (6 hrs)',p:210,sc:63,why:['Cancelled once in October','Hasn\'t sent her style photo'],act:'Double-confirm by WhatsApp'},
+ {n:'Dami O',b:'Soft glam · Make-up · 18:30',p:65,sc:54,why:['Last slot of the day','Often 20 min late'],act:'Let a walk-in take this slot if she\'s late'},
+ {n:'Bukola E',b:'Stitch cornrows · Yemmie · 10:30',p:55,sc:5,why:['Regular for 3 years','Never missed'],act:'None needed'},
+ {n:'Kezia P',b:'Locs retwist · Chair 2 · 16:00',p:65,sc:11,why:['Regular','Deposit paid'],act:'None needed'}
+];
+function renderRisk(){
+  $('#riskRows').innerHTML=risk.map((r,i)=>`<tr><td><span class="nm">${r.n}</span></td><td>${r.b}<br><small style="color:var(--muted)">£${r.p}</small></td>
+   <td><div class="row"><div class="bar"><i style="width:${r.sc}%;background:${r.sc>50?'var(--warn)':'var(--pink)'}"></i></div><b>${r.sc}%</b></div></td>
+   <td style="font-size:13px;color:var(--muted)">${r.why.join(' · ')}</td>
+   <td>${r.sc>50?(r.done?`<span class="pill d">${r.done}</span>`:`<button class="btn sm" data-i="${i}">${r.act}</button>`):'<span class="pill">'+r.act+'</span>'}</td></tr>`).join('');
+  $$('#riskRows button').forEach(b=>b.onclick=()=>{const r=risk[+b.dataset.i];
+    r.done=r.act.startsWith('Request')?'Deposit link sent':r.act.startsWith('Double')?'Confirm sent':'Walk-in cover on';renderRisk();
+    if(r.act.startsWith('Request'))msg(`Hi ${r.n.split(' ')[0]}, looking forward to your large knotless with us tomorrow at 10:30 ✨ To hold the 5-hour chair, please pay a £30 deposit (it comes off your bill). Don't forget to bring your braiding hair!<br><span class="lnk">Pay £30 deposit</span>`,{me:true,to:'To '+r.n});
+    else if(r.act.startsWith('Double'))msg(`Hi ${r.n.split(' ')[0]}, just checking you're still OK for boho knotless with Yemmie tomorrow at 12:00? Could you send a pic of the style you want too? Reply Y to confirm or C to cancel.`,{me:true,to:'To '+r.n});
+    toast(r.done);updRisk()});
+  updRisk();
+}
+const updRisk=()=>$('#kRisk').textContent=risk.filter(r=>r.sc>50&&!r.done).length;
+
+/* ---------- CALC ---------- */
+function calc(){
+  const v=['#i1','#i2','#i3','#i4','#i5'].map(s=>+$(s).value);
+  $('#o1').textContent=v[0];$('#o2').textContent='£'+v[1];$('#o3').textContent=v[2]+' hrs';$('#o4').textContent=v[3];$('#o5').textContent=v[4];
+  const perHour=v[1]/4; // ~4-hour average appointment
+  const c1=v[0]*v[1]*0.6*52, c2=v[2]*perHour*0.85*0.3*52, c3=v[3]*12*0.4*(v[1]*6), c5=v[4]*0.15*v[1]*52;
+  $('#c1').textContent=gbp(c1);$('#c2').textContent=gbp(c2);$('#c3').textContent=gbp(c3);$('#c5').textContent=gbp(c5);
+  $('#c4').textContent=gbp(v[0]*v[1]*52)+' a year';$('#cTotal').textContent=gbp(c1+c2+c3+c5);
+}
+['#i1','#i2','#i3','#i4','#i5'].forEach(s=>$(s).oninput=calc);
+
+renderDiary();renderDays();renderBuckets();renderRegs();renderRisk();calc();
+</script>
+</body>
+</html>
