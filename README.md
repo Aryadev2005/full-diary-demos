@@ -2,12 +2,14 @@
 
 One personalised Full Diary demo per salon. Each salon is a folder with a single self-contained `index.html`, and each folder is served on its own subdomain from one Vercel project.
 
-| Salon | Folder | Subdomain |
-|---|---|---|
-| Yemmie Beauty Touch, Peckham | `yemmie/` | `yemmie.<domain>` |
-| Hair & Home, Rose Lane, Liverpool | `hair-and-home/` | `hair-and-home.<domain>` |
+Vercel project: **full-diary-os** (auto-deploys on every push to `main`).
 
-Every demo also works by path, with no domain setup: `https://<project>.vercel.app/yemmie`.
+| Salon | Folder | Live link |
+|---|---|---|
+| Yemmie Beauty Touch, Peckham | `yemmie/` | https://yemmie-fulldiary.vercel.app |
+| Hair & Home, Rose Lane, Liverpool | `hair-and-home/` | https://hair-and-home-fulldiary.vercel.app |
+
+Every demo also works by path: `https://full-diary-os.vercel.app/<slug>`.
 
 ## Add a new salon
 
@@ -15,7 +17,7 @@ Every demo also works by path, with no domain setup: `https://<project>.vercel.a
 2. Edit `new-salon-slug/index.html` (name, staff, services, prices, booking system, branding).
 3. Run `node scripts/sync-routes.mjs` to regenerate `vercel.json`.
 4. Commit and push to `main`. Vercel deploys automatically.
-5. In Vercel → Project → Settings → Domains, add `new-salon-slug.<domain>` (not needed if a wildcard `*.<domain>` is set up).
+5. In Vercel → full-diary-os → Settings → Domains → Add Existing, add `new-salon-slug-fulldiary.vercel.app`.
 
 Slugs: lowercase letters, numbers and hyphens only (they become subdomains).
 
